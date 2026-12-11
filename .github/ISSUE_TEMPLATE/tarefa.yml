@@ -1,0 +1,48 @@
+name: Tarefa
+description: Um pedaço de trabalho que uma pessoa termina em poucos dias.
+title: "[O que sai pronto]"
+body:
+  - type: dropdown
+    id: frente
+    attributes:
+      label: Frente
+      options: [Negócio, Score, Régua, Agente, Todas]
+    validations: {required: true}
+  - type: dropdown
+    id: entregavel
+    attributes:
+      label: Entregável
+      options:
+        - 01 Entendimento do negócio e estudo do público
+        - 02 Books de variáveis
+        - 03 Variáveis do modelo
+        - 04 Bases do modelo
+        - 05 Modelo de ML
+        - 06 Código de escoragem
+        - 07 Arquitetura de dados
+        - 08 Régua de cobrança
+        - 09 Agente de IA
+        - 10 Documentação e PPT
+        - 11 Código no GitHub
+    validations: {required: true}
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Por que essa tarefa existe, em duas ou três linhas.
+    validations: {required: true}
+  - type: textarea
+    id: pronto
+    attributes:
+      label: Pronto quando
+      description: O combinado de quando a tarefa acaba.
+      value: |
+        - [ ] 
+        - [ ] documentação atualizada em docs/
+        - [ ] PR revisado e mergeado
+    validations: {required: true}
+  - type: input
+    id: depende
+    attributes:
+      label: Depende de
+      placeholder: "#9"

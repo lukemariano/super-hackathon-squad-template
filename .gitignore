@@ -1,0 +1,40 @@
+# Dados: nunca no Git, nem anonimizados
+*.parquet
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.json.gz
+data/
+dados/
+!src/dados/
+
+# Modelos e artefatos grandes: guarde no Object Storage
+*.pkl
+*.joblib
+*.onnx
+mlruns/
+artefatos/
+
+# Credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.oci/
+oci_api_key*
+
+# Python e notebooks
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

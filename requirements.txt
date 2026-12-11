@@ -1,0 +1,5 @@
+# Fixe as versões que o squad usa, por exemplo:
+# duckdb==1.1.3
+# pandas==2.2.3
+# scikit-learn==1.5.2
+python-dotenv

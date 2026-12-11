@@ -1,0 +1,10 @@
+# Quem revisa cada pasta. Troque pelos usuários do GitHub do squad.
+# Com a main protegida e "Require review from Code Owners" ligado, o GitHub pede a revisão sozinho.
+#
+# docs/01-negocio/   @usuario-negocio
+# docs/02-books/     @usuario-score
+# src/dados/         @usuario-engenharia
+# src/modelo/        @usuario-score
+# src/regua/         @usuario-regua
+# src/agente/        @usuario-agente
+# docs/10-entrega/   @usuario-documentacao

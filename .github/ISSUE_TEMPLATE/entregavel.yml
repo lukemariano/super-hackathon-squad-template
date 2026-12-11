@@ -1,0 +1,24 @@
+name: Entregável (issue-mãe)
+description: Um dos 11 entregáveis da banca. As tarefas entram como sub-issues.
+title: "[NN] [Nome do entregável]"
+labels: ["tipo: entregável"]
+body:
+  - type: textarea
+    id: o-que-a-banca-cobra
+    attributes:
+      label: O que a banca cobra
+      description: Copie do material oficial.
+    validations: {required: true}
+  - type: textarea
+    id: onde-fica
+    attributes:
+      label: Onde fica no repositório
+    validations: {required: true}
+  - type: textarea
+    id: pronto
+    attributes:
+      label: Pronto para a banca quando
+      value: |
+        - [ ] todas as sub-issues fechadas
+        - [ ] link no mapa de entregáveis do README
+        - [ ] revisado por alguém de outra frente

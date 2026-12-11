@@ -67,7 +67,7 @@ marco() {
   fi
   [ "$DRY" = 1 ] || echo "  $titulo"
 }
-marco "Qualificação" "2027-01-12T02:59:00Z" "Entrega até 11/01/2027, 23h59 (Brasília). Banca em 12/01."
+marco "Qualificação" "2027-01-11T12:00:00Z" "Entrega até 11/01/2027, 23h59 (Brasília). Banca em 12/01."
 marco "Defesa final" "" "Banca de defesa final em fev/2027."
 
 # ---------- issues-mãe ----------

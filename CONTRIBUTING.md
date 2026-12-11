@@ -48,7 +48,7 @@ Evite: `update`, `ajustes`, `agora vai`, e misturar código e documentação no 
 - **Revisado:** quem revisa lê, roda quando faz sentido e aprova ou pede mudança por escrito.
 - **No mesmo dia:** PR parado é cartão parado.
 
-## O que o robô confere
+## O que o CI confere
 
 Cada PR roda o CI (`.github/workflows/ci.yml`): nenhum arquivo de dado, nenhuma senha no histórico (gitleaks), estilo (ruff), testes (inclusive de vazamento) e avaliação do agente. Vermelho não entra. Para pegar o problema antes do push, rode uma vez `make instalar`: ele liga os mesmos checks a cada commit (pre-commit).
 

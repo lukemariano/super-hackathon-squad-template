@@ -48,6 +48,10 @@ Evite: `update`, `ajustes`, `agora vai`, e misturar código e documentação no 
 - **Revisado:** quem revisa lê, roda quando faz sentido e aprova ou pede mudança por escrito.
 - **No mesmo dia:** PR parado é cartão parado.
 
+## O que o robô confere
+
+Cada PR roda o CI (`.github/workflows/ci.yml`): nenhum arquivo de dado, nenhuma senha no histórico (gitleaks), estilo (ruff), testes (inclusive de vazamento) e avaliação do agente. Vermelho não entra. Para pegar o problema antes do push, rode uma vez `make instalar`: ele liga os mesmos checks a cada commit (pre-commit).
+
 ## O que nunca entra no Git
 
 - **Dados**, mesmo anonimizados (Parquet, CSV, Excel). Os dados são confidenciais e só circulam dentro do squad e da equipe do hackathon.
@@ -71,6 +75,8 @@ Se algo disso entrou num commit, apagar no commit seguinte não resolve: o arqui
 - [ ] Tudo da fase Qualificação em Feito, ou com o motivo escrito
 - [ ] Clone limpo roda seguindo só o README
 - [ ] Nenhum dado, senha ou modelo no histórico
+- [ ] CI verde na main e `make avaliar` dentro das metas de acerto e custo
+- [ ] Cada peça da solução com seu pilar e seu número na árvore de valor (`docs/01-negocio`)
 - [ ] Main congelada com a tag `qualificacao-v1` (`git tag qualificacao-v1 && git push --tags`)
 - [ ] PDF e PPT em `docs/10-entrega`
 - [ ] Pitch ensaiado com o squad inteiro

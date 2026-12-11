@@ -1,0 +1,45 @@
+# Roda a cada pull request e a cada push na main.
+# Se algum passo falhar, o PR fica vermelho e não deve entrar.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  qualidade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # o gitleaks precisa do histórico
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Nenhum dado no repositório
+        run: python scripts/checar_sem_dados.py
+
+      - name: Nenhuma senha ou chave no histórico
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Estilo (ruff)
+        run: ruff check .
+
+      - name: Testes (inclui vazamento de dados e ferramentas do agente)
+        run: pytest -q
+
+      - name: Avaliação do agente (casos fixos, sem chamar LLM)
+        run: python evals/rodar_evals.py --llm roteiro

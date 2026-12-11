@@ -1,4 +1,5 @@
 """Caminhos do projeto, lidos do .env. Nenhum caminho fixo no código."""
+
 import os
 from pathlib import Path
 

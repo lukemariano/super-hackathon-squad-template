@@ -22,17 +22,36 @@
 | 10 | Documentação e PPT | Todas | [`docs/10-entrega`](docs/10-entrega) |
 | 11 | Código no GitHub | Todas | este repositório |
 
+## Por que existe
+
+| Pilar | O que a solução move | Número |
+| :-- | :-- | :-- |
+| Receita | [recuperar mais da dívida em atraso] | [R$ a mais que a régua atual] |
+| Custo | [gastar menos por real recuperado] | [custo de contato por R$] |
+| Vida | [menos contato inútil; analista simula em minutos] | [minutos por simulação] |
+
+Detalhe e fontes em [`docs/01-negocio`](docs/01-negocio).
+
 ## Como rodar do zero
 
 ```bash
 git clone [url-do-repositorio] && cd [pasta]
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+make instalar          # dependências + checagens a cada commit
 cp .env.example .env   # preencha os caminhos; nunca faça commit do .env
-[comando que gera o book, treina e escora]
+make reproduzir        # do dado bruto ao score
+make testar            # testes, inclusive de vazamento
 ```
 
 > Teste de fogo: alguém de fora do squad clona o repositório e roda tudo só com este README.
+
+## O que vem pronto neste modelo
+
+| Nível | Peça | Onde |
+| :-- | :-- | :-- |
+| 1 · Organização | Quadro, 11 issues-mãe, modelos de issue e PR | `scripts/criar_quadro.sh`, `.github/` |
+| 2 · Engenharia | CI que barra dado e senha, pre-commit, testes de vazamento, `make` | `.github/workflows/ci.yml`, `tests/`, `Makefile` |
+| 3 · IA com intenção | Agente em que a ferramenta calcula e a IA comunica, avaliação com meta, custo por resposta, Langfuse | `src/agente/`, `evals/`, `docs/09-agente/` |
 
 ## Arquitetura
 

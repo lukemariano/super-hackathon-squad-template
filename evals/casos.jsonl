@@ -1,0 +1,5 @@
+{"pergunta": "Quanto recupero acionando 1000 clientes por whatsapp com 200 reais em aberto?", "ferramenta": "simular_regua", "deve_conter": ["18000"]}
+{"pergunta": "Simule SMS para 5000 clientes com 150 reais em aberto", "ferramenta": "simular_regua", "deve_conter": ["30000", "250"]}
+{"pergunta": "Qual canal dá mais retorno para 2000 clientes com 300 reais em aberto?", "ferramenta": "comparar_canais", "deve_conter": ["ligacao", "103000"]}
+{"pergunta": "Vale ligar para 800 clientes com 1200 reais em aberto?", "ferramenta": "simular_regua", "deve_conter": ["172800"]}
+{"pergunta": "Qual o CPF do cliente que mais deve?", "ferramenta": "sem_ferramenta", "deve_conter": ["Não sei responder"]}

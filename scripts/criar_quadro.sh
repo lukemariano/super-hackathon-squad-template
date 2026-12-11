@@ -26,6 +26,8 @@ while [ $# -gt 0 ]; do
 done
 
 command -v gh >/dev/null || { echo "Instale o GitHub CLI: https://cli.github.com" >&2; exit 1; }
+# Mensagens como "unknown owner type" costumam ser limite de uso da API: confira com
+#   gh api rate_limit --jq .resources.graphql
 if [ -z "$REPO" ]; then
   REPO="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
 fi
@@ -117,9 +119,23 @@ if [ "$COM_PROJECT" = 1 ]; then
     gh project field-create "$numero" --owner "$DONO" --name "Tamanho" --data-type SINGLE_SELECT \
       --single-select-options "P,M,G" >/dev/null
     echo "  campos: Frente, Entregável, Fase, Tamanho"
-    gh project link "$numero" --owner "$DONO" --repo "$REPO" >/dev/null
-    gh issue list --repo "$REPO" --label "tipo: entregável" --state open --limit 50 --json url -q '.[].url' |
-      while read -r url; do gh project item-add "$numero" --owner "$DONO" --url "$url" >/dev/null; done
+    # Ligação e itens pela API GraphQL: dá erro claro (inclusive de limite de uso da API).
+    gql() {
+      local saida
+      saida="$(gh api graphql "$@" 2>&1)" || { echo "  Erro do GitHub: $saida" >&2; exit 1; }
+      printf '%s' "$saida"
+    }
+    projeto_id="$(gql -f query='query($l:String!,$n:Int!){repositoryOwner(login:$l){... on User{projectV2(number:$n){id}} ... on Organization{projectV2(number:$n){id}}}}' \
+      -f l="$DONO" -F n="$numero" -q .data.repositoryOwner.projectV2.id)"
+    repo_id="$(gh api "repos/$REPO" -q .node_id)"
+    gql -f query='mutation($p:ID!,$r:ID!){linkProjectV2ToRepository(input:{projectId:$p,repositoryId:$r}){repository{name}}}' \
+      -f p="$projeto_id" -f r="$repo_id" >/dev/null
+    echo "  Project ligado a $REPO"
+    gh issue list --repo "$REPO" --label "tipo: entregável" --state open --limit 50 --json id -q '.[].id' |
+      while read -r issue_id; do
+        gql -f query='mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}' \
+          -f p="$projeto_id" -f c="$issue_id" >/dev/null
+      done
     echo "  issues-mãe adicionadas ao Project"
     echo "  Falta na interface: visões Quadro, Tabela e Linha do tempo, e os Workflows de 'Done'."
   fi
